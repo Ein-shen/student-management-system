@@ -29,6 +29,12 @@ public class StudentController {
                             service.viewAllStudent();
                             break;
                         case 3:
+                            updateStudent();
+                            break;
+                        case 4:
+                            deleteStudent();
+                            break;
+                        case 5:
                             System.out.println("Application closed. thankyou!");
                             System.exit(0);
                         default:
@@ -99,7 +105,9 @@ public class StudentController {
         if (role.equals("ADMIN")){
             System.out.println("1. Add Student");
             System.out.println("2. View All Student");
-            System.out.println("3. Exit");
+            System.out.println("3. Update Student");
+            System.out.println("4. Delete Student");
+            System.out.println("5. Exit");
         }
         else {
            
@@ -142,6 +150,44 @@ public class StudentController {
 
         }catch (InvalidStudentDataException e){
             System.out.println("Validation error: "+e.getMessage());
+        }
+    }
+    //delete
+    private void deleteStudent(){
+        try{
+            System.out.println("Enter studen ID to delete: ");
+            int id = sc.nextInt();
+            service.deleteStudent(id);
+        }catch (StudentNotFound e) {
+            System.out.println("Invalid in");
+        }catch (Exception e) {
+            System.out.println("Invalid Input. Please enter numeric value");
+            sc.nextLine();
+        }
+    }
+    //update
+    private void updateStudent() {
+        try{
+            System.out.println("Enter studen ID update: ");
+            int id = sc.nextInt();
+
+            System.out.println("Enter new Marks: ");
+            int marks = sc.nextInt();
+
+            
+            System.out.println("Enter new Attendance: ");
+            int attendance = sc.nextInt();
+
+            
+            System.out.println("Enter new Fees: ");
+            double fees = sc.nextInt();
+
+            service.updateStudent(id, marks, attendance, fees);
+            
+        }catch (Exception e){
+            System.out.println("Invalid input.");
+            sc.nextLine();
+
         }
     }
 }
