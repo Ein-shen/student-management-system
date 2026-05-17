@@ -175,7 +175,7 @@ public class StudentController {
             int marks = sc.nextInt();
 
             
-            System.out.println("Enter new Attendance: ");
+            System.out.println("Enter new Attendances: ");
             int attendance = sc.nextInt();
 
             
