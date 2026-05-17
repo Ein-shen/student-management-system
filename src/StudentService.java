@@ -47,7 +47,7 @@ public class StudentService {
             if (s.getStudentId()==id){
                 studentList.remove(s);
                 removed = true;
-                System.out.println("Student deleted successfully");
+                System.out.println("Student deleted successfully!");
                 break;
             }
         }
@@ -64,7 +64,7 @@ public class StudentService {
             s.setMarks(marks);
             s.setAttendance(attendance);
             s.setFees(fees);
-            System.out.println("Student updated successfully");
+            System.out.println("Student updated successfully!");
             return true;
         }
        }
