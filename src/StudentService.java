@@ -7,7 +7,24 @@ public class StudentService {
     
 
     //Add student
-    public void addStudent(Student student) {
+    public void addStudent(Student student) throws InvalidStudentDataException {
+        studentList.add(student);
+        if(student==null){
+            System.out.println("Student Object is null ");
+            return;
+        }
+        if(student.getMarks()<0){
+            System.out.println("Marks cannot be negative");
+            return;
+        }
+        if(student.getAttendance()<0 || student.getAttendance()>100){
+            System.out.println("Attendance must be between 0 to 100");
+            return;
+        }
+        if(student.getFees()<0){
+            System.out.println("Fees cannot be negative");
+            return;
+        }
         studentList.add(student);
         System.out.println("Student added successfully!");
     }
