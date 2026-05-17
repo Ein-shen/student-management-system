@@ -41,20 +41,35 @@ public class StudentService {
     }
 
     //DELETE STUDEN BY ID
-    public boolean deleteStudent(int id){
+       public boolean deleteStudent(int id) throws StudentNotFound{
+        boolean removed = false;
         for (Student s:studentList){
-            studentList.remove(s);
             if (s.getStudentId()==id){
-                 System.out.println("Student Student successfully");
-                 return true;
-
+                studentList.remove(s);
+                removed = true;
+                System.out.println("Student deleted successfully");
+                break;
             }
         }
-        System.out.println("Student with ID" +id +" not found.");
-        return false;
-
+        if (!removed){
+            throw new StudentNotFound("Student not found");
+        }
+        return removed;
     }
 
     //Update stusdent marks, attendance, fees
-    
+    public boolean updateStudent(int id, int marks, int attendance, double fees){
+       for (Student s:studentList){
+         if (s.getStudentId()==id){
+            s.setMarks(marks);
+            s.setAttendance(attendance);
+            s.setFees(fees);
+            System.out.println("Student updated successfully");
+            return true;
+        }
+       }
+        System.out.println("Student with ID: "+id+ "not found.");
+        return false;
+    }
+     
 }
