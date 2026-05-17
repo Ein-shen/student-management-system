@@ -123,7 +123,7 @@ public class StudentController {
         try{
             System.out.println("Enter Student ID: ");
             int id = sc.nextInt();
-            System.out.println("Enter Student NAme: ");
+            System.out.println("Enter Student Name: ");
             sc.nextLine();
             String name = sc.nextLine();
 
@@ -183,7 +183,7 @@ public class StudentController {
             double fees = sc.nextInt();
 
             service.updateStudent(id, marks, attendance, fees);
-            
+
         }catch (Exception e){
             System.out.println("Invalid input.");
             sc.nextLine();
