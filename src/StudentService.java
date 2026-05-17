@@ -39,4 +39,22 @@ public class StudentService {
             }
         }
     }
+
+    //DELETE STUDEN BY ID
+    public boolean deleteStudent(int id){
+        for (Student s:studentList){
+            studentList.remove(s);
+            if (s.getStudentId()==id){
+                 System.out.println("Student Student successfully");
+                 return true;
+
+            }
+        }
+        System.out.println("Student with ID" +id +" not found.");
+        return false;
+
+    }
+
+    //Update stusdent marks, attendance, fees
+    
 }
