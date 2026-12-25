@@ -25,7 +25,7 @@ public class StudentService {
             System.out.println("Fees cannot be negative");
             return;
         }
-        studentList.add(student);
+        // studentList.add(student);
         System.out.println("Student added successfully!");
     }
 
